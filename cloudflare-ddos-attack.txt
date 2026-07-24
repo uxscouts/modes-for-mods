@@ -15,3 +15,34 @@ What is Being Protected?
 
 Cloudflare protects every layer of your stack, but it treats files and databases differently:
 
+Static Files (HTML, JS, CSS, Images): Fully Protected & Cached. Cloudflare caches these files across its global data centers. During a DDoS attack, Cloudflare serves these files directly from its own network. The attack traffic never even reaches your server.
+
+Dynamic Content (React/Frontend App Logic): Fully Protected. If an attacker tries to flood your app with millions of fake page views, Cloudflare uses behavioral analysis, machine learning, and rate-limiting to block the malicious traffic before it can overwhelm your application.
+
+The Database: Indirectly Protected. Cloudflare does not directly sit in front of your database (like a PostgreSQL or MongoDB instance). However, because it blocks malicious traffic from hitting your frontend backend API, it stops the database from being flooded with millions of fake queries.
+
+How Cloudflare Stops the Attack
+
+Cloudflare uses three primary mechanisms to mitigate a DDoS attack automatically:
+
+Anycast Routing: Cloudflare spreads the massive influx of attack traffic across hundreds of data centers worldwide. A massive attack that would instantly crash your single server is diluted and absorbed by their global network capacity.
+
+Web Application Firewall (WAF): It inspects incoming HTTP/HTTPS requests for malicious patterns, known botnets, and suspicious behavior, blocking them instantly.
+
+Automated Mitigation: It uses machine learning to identify the difference between a sudden spike in real human readers (e.g., a viral news story) and a malicious botnet attack, ensuring your actual readers can still access the site seamlessly.
+
+A Critical Step for Your Architecture
+
+Because your app will be a PWA running a backend API to serve news, you must ensure your server only accepts traffic coming from Cloudflare's IP addresses. If an attacker discovers your origin server's direct IP address, they can bypass Cloudflare completely and crash your database.
+
+Would you like to explore how to secure your origin server to prevent bypass attacks, or should we look at Cloudflare's caching rules to ensure your news summaries load instantly?
+
+
+
+
+
+
+
+
+
+
