@@ -1,1 +1,17 @@
 
+Cloudflare protects your entire web infrastructure by acting as a secure proxy between your users and your origin server. When you route your traffic through Cloudflare, it shields your public-facing files, your application logic, and, by extension, your underlying database.
+
+Here is exactly how that protection works and what it covers.
+
+The Reverse Proxy Wall
+
+Cloudflare operates as a reverse proxy. Instead of users connecting directly to your server’s IP address, they connect to Cloudflare's massive global network.
+
+IP Hiding: Your actual server IP address is completely hidden from the public internet.
+
+The Traffic Filter: Attackers cannot launch a DDoS attack directly at your server because they do not know its location. They have to hit Cloudflare first.
+
+What is Being Protected?
+
+Cloudflare protects every layer of your stack, but it treats files and databases differently:
+
