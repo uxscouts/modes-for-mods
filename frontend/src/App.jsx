@@ -5,6 +5,7 @@ import NewsFeed from './components/NewsFeed';
 import ArticleDetail from './components/ArticleDetail';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import CreateArticle from './components/CreateArticle';
 import './App.css';
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Routes>
             <Route path="/" element={<NewsFeed />} />
             <Route path="/article/:id" element={<ArticleDetail />} />
+            <Route path="/write" element={<CreateArticle />} />
           </Routes>
         </main>
         <Footer />
@@ -26,3 +28,5 @@ function App() {
 }
 
 export default App;
+
+

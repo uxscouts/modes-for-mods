@@ -62,6 +62,11 @@ const TopBar = () => {
                 Contact
               </NavLink>
             </NavItem>
+             <NavItem>
+              <NavLink tag={Link} to="/write" className="p-0 text-muted">
+                Write Article
+              </NavLink>
+            </NavItem>           
           </Nav>
 
           <Button
