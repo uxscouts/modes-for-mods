@@ -14,13 +14,11 @@ import {
   FormGroup,
   Label,
   Input,
-  Alert,
 } from 'reactstrap';
 
-const TopBar = () => {
+const TopBar = ({ currentUser, onLogin, onLogout }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [isRegisterMode, setIsRegisterMode] = useState(false);
-  const [submittedMessage, setSubmittedMessage] = useState('');
 
   // Form states
   const [name, setName] = useState('');
@@ -29,82 +27,104 @@ const TopBar = () => {
 
   const toggleModal = () => {
     setModalOpen(!modalOpen);
-    setSubmittedMessage('');
   };
 
   const switchMode = (register) => {
     setIsRegisterMode(register);
-    setSubmittedMessage('');
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (isRegisterMode) {
-      setSubmittedMessage(`Account created for ${name || email}!`);
-    } else {
-      setSubmittedMessage(`Welcome back, ${email}!`);
-    }
+    const displayName = isRegisterMode && name.trim() ? name.trim() : email.split('@')[0];
+
+    onLogin({
+      name: displayName,
+      email,
+    });
+
+    // Clear fields and close modal immediately
+    setName('');
+    setEmail('');
+    setPassword('');
+    setModalOpen(false);
   };
 
   return (
     <>
       {/* Slim Top Utility Bar */}
       <Navbar color="light" light className="border-bottom py-1">
-        <Container className="d-flex justify-content-between align-items-center">
+        <Container className="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <Nav className="d-flex flex-row gap-3 small align-items-center">
+            <NavItem>
+              <NavLink tag={Link} to="/about" className="p-0 text-muted">
+                About Us
+              </NavLink>
+            </NavItem>
+            <NavItem>
+              <NavLink tag={Link} to="/contact" className="p-0 text-muted">
+                Contact
+              </NavLink>
+            </NavItem>
 
+            {/* Gated Writer CMS Links (Only visible when logged in) */}
+            {currentUser && (
+              <>
+                <span className="text-muted">|</span>
+                <NavItem>
+                  <NavLink tag={Link} to="/write" className="p-0 fw-semibold text-primary">
+                    Write Article
+                  </NavLink>
+                </NavItem>
+                <NavItem>
+                  <NavLink tag={Link} to="/manage" className="p-0 fw-semibold text-dark">
+                    Manage Articles
+                  </NavLink>
+                </NavItem>
+              </>
+            )}
+          </Nav>
 
-        <Nav className="d-flex flex-row gap-3 small align-items-center">
-          <NavItem>
-            <NavLink tag={Link} to="/about" className="p-0 text-muted">
-              About Us
-            </NavLink>
-          </NavItem>
-          <NavItem>
-            <NavLink tag={Link} to="/contact" className="p-0 text-muted">
-              Contact
-            </NavLink>
-          </NavItem>
-          <span className="text-muted">|</span>
-          <NavItem>
-            <NavLink tag={Link} to="/write" className="p-0 fw-semibold text-primary">
-              Write Article
-            </NavLink>
-          </NavItem>
-          <NavItem>
-            <NavLink tag={Link} to="/manage" className="p-0 fw-semibold text-dark">
-              Manage Articles
-            </NavLink>
-          </NavItem>
-        </Nav>
-
-
-          <Button
-            color="dark"
-            size="sm"
-            className="py-0 px-3"
-            style={{ fontSize: '0.8rem', height: '26px' }}
-            onClick={() => {
-              switchMode(false);
-              toggleModal();
-            }}
-          >
-            Login
-          </Button>
+          {/* Right-side Auth Controls */}
+          <div className="d-flex align-items-center gap-2">
+            {currentUser ? (
+              <>
+                <span className="small text-muted">
+                  Signed in as <strong className="text-dark">{currentUser.name}</strong>
+                </span>
+                <Button
+                  color="outline-secondary"
+                  size="sm"
+                  className="py-0 px-2"
+                  style={{ fontSize: '0.8rem', height: '26px' }}
+                  onClick={onLogout}
+                >
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <Button
+                color="dark"
+                size="sm"
+                className="py-0 px-3"
+                style={{ fontSize: '0.8rem', height: '26px' }}
+                onClick={() => {
+                  switchMode(false);
+                  toggleModal();
+                }}
+              >
+                Login
+              </Button>
+            )}
+          </div>
         </Container>
       </Navbar>
 
       {/* Login / Create Account Modal */}
       <Modal isOpen={modalOpen} toggle={toggleModal} centered>
         <ModalHeader toggle={toggleModal}>
-          {isRegisterMode ? 'Create an Account' : 'Member Login'}
+          {isRegisterMode ? 'Create Writer Account' : 'Writer & Staff Login'}
         </ModalHeader>
         <ModalBody>
-          {submittedMessage && (
-            <Alert color="success" className="py-2 small">
-              {submittedMessage}
-            </Alert>
-          )}
-
           <Form onSubmit={handleSubmit}>
             {isRegisterMode && (
               <FormGroup>
@@ -129,7 +149,7 @@ const TopBar = () => {
               <Input
                 id="authEmail"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="writer@dailychronicle.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -151,7 +171,7 @@ const TopBar = () => {
             </FormGroup>
 
             <Button color="primary" block className="w-100 mt-3" type="submit">
-              {isRegisterMode ? 'Create Account' : 'Sign In'}
+              {isRegisterMode ? 'Create Account & Sign In' : 'Sign In'}
             </Button>
           </Form>
 
