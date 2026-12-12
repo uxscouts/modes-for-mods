@@ -9,6 +9,7 @@ import CreateArticle from './components/CreateArticle';
 import AboutUs from './components/AboutUs';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ManageArticles from './components/ManageArticles';
 
 function App() {
   // Load saved articles from browser localStorage if available, otherwise use the 100 defaults
@@ -26,6 +27,18 @@ function App() {
   const handleAddArticle = (newArticle) => {
     setAllArticles((prevArticles) => [newArticle, ...prevArticles]);
   };
+
+
+  // Inside App():
+  const handleUpdateArticle = (updatedArticle) => {
+    setAllArticles((prev) =>
+      prev.map((art) => (art.id === updatedArticle.id ? updatedArticle : art))
+    );
+  };
+
+  const handleDeleteArticle = (idToDelete) => {
+    setAllArticles((prev) => prev.filter((art) => art.id !== idToDelete));
+  };  
 
   return (
     <Router>
@@ -46,6 +59,16 @@ function App() {
               path="/write"
               element={<CreateArticle onAddArticle={handleAddArticle} />}
             />
+            <Route
+              path="/manage"
+              element={
+                <ManageArticles
+                  articles={allArticles}
+                  onUpdateArticle={handleUpdateArticle}
+                  onDeleteArticle={handleDeleteArticle}
+                />
+              }
+            />            
             <Route path="/about" element={<AboutUs />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>

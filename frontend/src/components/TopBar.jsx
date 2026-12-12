@@ -51,23 +51,32 @@ const TopBar = () => {
       {/* Slim Top Utility Bar */}
       <Navbar color="light" light className="border-bottom py-1">
         <Container className="d-flex justify-content-between align-items-center">
-          <Nav className="d-flex flex-row gap-3 small">
-            <NavItem>
-              <NavLink tag={Link} to="/about" className="p-0 text-muted">
-                About Us
-              </NavLink>
-            </NavItem>
-            <NavItem>
-             <NavLink tag={Link} to="/contact" className="p-0 text-muted">
-                Contact
-              </NavLink>
-            </NavItem>
-             <NavItem>
-              <NavLink tag={Link} to="/write" className="p-0 text-muted">
-                Write Article
-              </NavLink>
-            </NavItem>           
-          </Nav>
+
+
+        <Nav className="d-flex flex-row gap-3 small align-items-center">
+          <NavItem>
+            <NavLink tag={Link} to="/about" className="p-0 text-muted">
+              About Us
+            </NavLink>
+          </NavItem>
+          <NavItem>
+            <NavLink tag={Link} to="/contact" className="p-0 text-muted">
+              Contact
+            </NavLink>
+          </NavItem>
+          <span className="text-muted">|</span>
+          <NavItem>
+            <NavLink tag={Link} to="/write" className="p-0 fw-semibold text-primary">
+              Write Article
+            </NavLink>
+          </NavItem>
+          <NavItem>
+            <NavLink tag={Link} to="/manage" className="p-0 fw-semibold text-dark">
+              Manage Articles
+            </NavLink>
+          </NavItem>
+        </Nav>
+
 
           <Button
             color="dark"
