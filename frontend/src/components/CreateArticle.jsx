@@ -15,7 +15,11 @@ import {
   Badge,
 } from 'reactstrap';
 
-const CreateArticle = () => {
+
+
+
+
+const CreateArticle = ({ onAddArticle }) => {
   // Individual useState hooks for each article field
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Technology');
@@ -28,12 +32,13 @@ const CreateArticle = () => {
   // UI feedback states
   const [submittedArticle, setSubmittedArticle] = useState(null);
 
-  const handleSubmit = (e) => {
+
+
+    const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Construct the payload matching your exact articles.js schema
     const newArticlePayload = {
-      id: String(Date.now()), // In production, your database auto-generates this ID
+      id: String(Date.now()),
       title,
       category,
       author,
@@ -48,9 +53,9 @@ const CreateArticle = () => {
       }),
     };
 
-
-    // Future API hook:
-    // await fetch('/api/articles', { method: 'POST', body: JSON.stringify(newArticlePayload) });
+    if (onAddArticle) {
+      onAddArticle(newArticlePayload);
+    }
 
     console.log('Ready to send to PHP/Node backend:', newArticlePayload);
     setSubmittedArticle(newArticlePayload);
@@ -60,12 +65,14 @@ const CreateArticle = () => {
     setTitle('');
     setCategory('Technology');
     setAuthor('');
-    setImage('');
+    setCoverUrl('');
     setSummary('');
     setContent('');
     setStatus('published');
     setSubmittedArticle(null);
   };
+
+
 
   return (
     <Container className="py-5">

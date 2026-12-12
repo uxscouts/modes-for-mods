@@ -1,24 +1,50 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { articles as initialArticles } from './data/articles';
 import TopBar from './components/TopBar';
+import Header from './components/Header';
 import NewsFeed from './components/NewsFeed';
 import ArticleDetail from './components/ArticleDetail';
-import Footer from './components/Footer';
-import Header from './components/Header';
 import CreateArticle from './components/CreateArticle';
-import './App.css';
+import Footer from './components/Footer';
+import AboutUs from './components/AboutUs';
+import Contact from './components/Contact';
 
 function App() {
+  const [allArticles, setAllArticles] = useState(initialArticles);
+
+  // Prepends a newly published article to the top of the feed
+  const handleAddArticle = (newArticle) => {
+    setAllArticles((prevArticles) => [newArticle, ...prevArticles]);
+  };
+
   return (
     <Router>
       <div className="d-flex flex-column min-vh-100">
         <TopBar />
-        <Header/>
+        <Header />
         <main className="flex-grow-1">
           <Routes>
-            <Route path="/" element={<NewsFeed />} />
-            <Route path="/article/:id" element={<ArticleDetail />} />
-            <Route path="/write" element={<CreateArticle />} />
+            <Route
+              path="/"
+              element={<NewsFeed articles={allArticles} />}
+            />
+            <Route
+              path="/article/:id"
+              element={<ArticleDetail articles={allArticles} />}
+            />
+            <Route
+              path="/write"
+              element={<CreateArticle onAddArticle={handleAddArticle} />}
+            />
+            <Route 
+              path="/about" 
+              element={<AboutUs />} 
+            />
+            <Route 
+              path="/contact" 
+              element={<Contact />} 
+            />          
           </Routes>
         </main>
         <Footer />
@@ -28,5 +54,3 @@ function App() {
 }
 
 export default App;
-
-

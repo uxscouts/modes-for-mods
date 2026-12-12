@@ -53,12 +53,12 @@ const TopBar = () => {
         <Container className="d-flex justify-content-between align-items-center">
           <Nav className="d-flex flex-row gap-3 small">
             <NavItem>
-              <NavLink tag={Link} to="/" className="p-0 text-muted">
+              <NavLink tag={Link} to="/about" className="p-0 text-muted">
                 About Us
               </NavLink>
             </NavItem>
             <NavItem>
-              <NavLink tag={Link} to="/" className="p-0 text-muted">
+             <NavLink tag={Link} to="/contact" className="p-0 text-muted">
                 Contact
               </NavLink>
             </NavItem>

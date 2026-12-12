@@ -1,9 +1,11 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Container, Row, Col, Badge, Button } from 'reactstrap';
-import { articles } from '../data/articles';
+// import { articles } from '../data/articles';
 
-const ArticleDetail = () => {
+// Remove: import { articles } from '../data/articles';
+
+const ArticleDetail = ({ articles }) => {
   const { id } = useParams();
   const article = articles.find((item) => item.id === id);
 
