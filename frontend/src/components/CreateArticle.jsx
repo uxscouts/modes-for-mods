@@ -18,19 +18,17 @@ import {
 
 
 
-
-const CreateArticle = ({ onAddArticle }) => {
-  // Individual useState hooks for each article field
+const CreateArticle = ({ onAddArticle, currentUser }) => {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Technology');
-  const [author, setAuthor] = useState('');
+  // Pre-fills automatically from the logged-in user
+  const [author, setAuthor] = useState(currentUser?.name || '');
   const [coverUrl, setCoverUrl] = useState('');
   const [summary, setSummary] = useState('');
   const [content, setContent] = useState('');
   const [status, setStatus] = useState('published');
-
-  // UI feedback states
   const [submittedArticle, setSubmittedArticle] = useState(null);
+
 
 
 
@@ -64,7 +62,8 @@ const CreateArticle = ({ onAddArticle }) => {
   const handleReset = () => {
     setTitle('');
     setCategory('Technology');
-    setAuthor('');
+    // Restores the logged-in user's name when resetting the form
+    setAuthor(currentUser?.name || '');
     setCoverUrl('');
     setSummary('');
     setContent('');

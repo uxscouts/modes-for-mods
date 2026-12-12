@@ -1,13 +1,26 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Container, Row, Col, Badge, Button } from 'reactstrap';
-// import { articles } from '../data/articles';
-
-// Remove: import { articles } from '../data/articles';
+import {
+  Container,
+  Row,
+  Col,
+  Badge,
+  Button,
+  Card,
+  CardImg,
+  CardBody,
+  CardTitle,
+  CardSubtitle,
+} from 'reactstrap';
 
 const ArticleDetail = ({ articles }) => {
   const { id } = useParams();
   const article = articles.find((item) => item.id === id);
+
+  // Scroll smoothly to top whenever switching to a related article
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [id]);
 
   if (!article) {
     return (
@@ -20,8 +33,14 @@ const ArticleDetail = ({ articles }) => {
     );
   }
 
+  // Grab up to 3 other articles in the same category
+  const relatedArticles = articles
+    .filter((item) => item.category === article.category && item.id !== article.id)
+    .slice(0, 3);
+
   return (
     <Container className="py-5">
+      {/* Main Blow-Up Article */}
       <Row className="justify-content-center">
         <Col lg="8">
           <Button
@@ -54,11 +73,54 @@ const ArticleDetail = ({ articles }) => {
             style={{ maxHeight: '450px', objectFit: 'cover' }}
           />
 
-          <div className="fs-5 lh-lg text-dark" style={{ whiteSpace: 'pre-line' }}>
+          <div className="fs-5 lh-lg text-dark mb-5" style={{ whiteSpace: 'pre-line' }}>
             {article.content}
           </div>
         </Col>
       </Row>
+
+      {/* Related Articles Section */}
+      {relatedArticles.length > 0 && (
+        <Row className="justify-content-center mt-4 pt-5 border-top">
+          <Col lg="10">
+            <div className="d-flex justify-content-between align-items-center mb-4">
+              <h4 className="fw-bold mb-0">More in {article.category}</h4>
+              <Link to="/" className="small text-decoration-none">
+                View All News &rarr;
+              </Link>
+            </div>
+
+            <Row>
+              {relatedArticles.map((related) => (
+                <Col md="4" className="mb-4" key={related.id}>
+                  <Card className="h-100 shadow-sm border-0">
+                    <CardImg
+                      top
+                      width="100%"
+                      src={related.image}
+                      alt={related.title}
+                      style={{ height: '160px', objectFit: 'cover' }}
+                    />
+                    <CardBody className="d-flex flex-column">
+                      <CardTitle tag="h6" className="fw-bold">
+                        <Link
+                          to={`/article/${related.id}`}
+                          className="text-decoration-none text-dark"
+                        >
+                          {related.title}
+                        </Link>
+                      </CardTitle>
+                      <CardSubtitle className="text-muted small mt-auto pt-2">
+                        By {related.author} • {related.date}
+                      </CardSubtitle>
+                    </CardBody>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+          </Col>
+        </Row>
+      )}
     </Container>
   );
 };

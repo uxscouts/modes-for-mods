@@ -68,16 +68,20 @@ function App() {
             <Route path="/contact" element={<Contact />} />
 
             {/* Protected CMS Routes */}
-            <Route
-              path="/write"
-              element={
-                currentUser ? (
-                  <CreateArticle onAddArticle={handleAddArticle} />
-                ) : (
-                  <Navigate to="/" replace />
-                )
-              }
-            />
+              <Route
+                path="/write"
+                element={
+                  currentUser ? (
+                    <CreateArticle
+                      onAddArticle={handleAddArticle}
+                      currentUser={currentUser}
+                    />
+                  ) : (
+                    <Navigate to="/" replace />
+                  )
+                }
+              />
+
             <Route
               path="/manage"
               element={
