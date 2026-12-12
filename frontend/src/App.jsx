@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { articles as initialArticles } from './data/articles';
 import TopBar from './components/TopBar';
@@ -6,14 +6,23 @@ import Header from './components/Header';
 import NewsFeed from './components/NewsFeed';
 import ArticleDetail from './components/ArticleDetail';
 import CreateArticle from './components/CreateArticle';
-import Footer from './components/Footer';
 import AboutUs from './components/AboutUs';
 import Contact from './components/Contact';
+import Footer from './components/Footer';
 
 function App() {
-  const [allArticles, setAllArticles] = useState(initialArticles);
+  // Load saved articles from browser localStorage if available, otherwise use the 100 defaults
+  const [allArticles, setAllArticles] = useState(() => {
+    const saved = localStorage.getItem('chronicle_articles');
+    return saved ? JSON.parse(saved) : initialArticles;
+  });
 
-  // Prepends a newly published article to the top of the feed
+  // Automatically save to browser localStorage whenever allArticles updates
+  useEffect(() => {
+    localStorage.setItem('chronicle_articles', JSON.stringify(allArticles));
+  }, [allArticles]);
+
+  // Add a newly published article to the top of the list
   const handleAddArticle = (newArticle) => {
     setAllArticles((prevArticles) => [newArticle, ...prevArticles]);
   };
@@ -37,14 +46,8 @@ function App() {
               path="/write"
               element={<CreateArticle onAddArticle={handleAddArticle} />}
             />
-            <Route 
-              path="/about" 
-              element={<AboutUs />} 
-            />
-            <Route 
-              path="/contact" 
-              element={<Contact />} 
-            />          
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/contact" element={<Contact />} />
           </Routes>
         </main>
         <Footer />
